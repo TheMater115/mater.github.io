@@ -10,7 +10,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Caveat:wght@500;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
@@ -21,6 +21,17 @@
         <span lang="es">Saltar al contenido</span>
         <span lang="en">Skip to content</span>
     </a>
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="topbar">
+        <a href="#top" class="brand">
+            Mater <span class="brand-sub">/ Game Designer</span>
+        </a>
+        <div class="language-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" data-language="es" aria-pressed="true">ES</button>
+            <button type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+    </div>
 
     <!-- ================= HEADER ================= -->
     <header class="site-header">
@@ -50,11 +61,6 @@
                     <span lang="en">Contact</span>
                 </a>
             </div>
-
-            <div class="language-switch" role="group" aria-label="Idioma / Language">
-                <button type="button" data-language="es" aria-pressed="true">ES</button>
-                <button type="button" data-language="en" aria-pressed="false">EN</button>
-            </div>
         </nav>
     </header>
 
@@ -62,6 +68,7 @@
 
         <!-- ================= HERO ================= -->
         <section class="hero" id="inicio">
+            <img class="hero-watermark" src="Imagenes/Logo.png" alt="" aria-hidden="true">
             <div class="hero-inner">
                 <p class="eyebrow">
                     <span class="blink" aria-hidden="true">▶</span>

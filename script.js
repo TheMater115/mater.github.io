@@ -63,6 +63,7 @@ const navLinks = document.querySelectorAll(".nav-links a");
 const sections = [...navLinks]
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
+sections.push(document.querySelector("#inicio")); // en la portada no se marca ningún enlace
 
 if ("IntersectionObserver" in window) {
     const navObserver = new IntersectionObserver((entries) => {
