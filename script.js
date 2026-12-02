@@ -78,6 +78,152 @@ if ("IntersectionObserver" in window) {
     sections.forEach((section) => navObserver.observe(section));
 }
 
+/* ================= CARRUSEL DE PROYECTOS ================= */
+/* Se activa solo si el proyecto tiene 2 o más imágenes.
+   Las imágenes que no existan (aún no subidas) se quitan solas. */
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SLIDE_TIME = 4500;
+
+document.querySelectorAll(".carousel").forEach(setupCarousel);
+
+function setupCarousel(carousel) {
+    const track = carousel.querySelector(".carousel-track");
+    let index = 0;
+    let timer = null;
+    let built = false;
+    let controls = null;
+
+    const slides = () => [...track.querySelectorAll("img")];
+
+    slides().forEach((img) => {
+        img.loading = "eager";
+        img.draggable = false;
+        if (img.complete && img.naturalWidth === 0) {
+            img.remove();
+        } else {
+            img.addEventListener("error", () => { img.remove(); refresh(); });
+        }
+    });
+
+    function refresh() {
+        const count = slides().length;
+        if (index >= count) index = 0;
+        if (count > 1 && !built) build();
+        if (count <= 1 && built) teardown();
+        if (built) render();
+    }
+
+    function build() {
+        built = true;
+        carousel.classList.add("is-carousel");
+        carousel.tabIndex = 0;
+
+        controls = document.createElement("div");
+        controls.className = "carousel-ui";
+        controls.innerHTML = `
+            <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Anterior / Previous">‹</button>
+            <button type="button" class="carousel-btn carousel-btn--next" aria-label="Siguiente / Next">›</button>
+            <div class="carousel-dots"></div>
+            <span class="carousel-count"></span>
+            <div class="carousel-progress"><span></span></div>`;
+        carousel.appendChild(controls);
+
+        controls.querySelector(".carousel-btn--prev").addEventListener("click", () => go(index - 1));
+        controls.querySelector(".carousel-btn--next").addEventListener("click", () => go(index + 1));
+        start();
+    }
+
+    function teardown() {
+        built = false;
+        stop();
+        carousel.classList.remove("is-carousel");
+        carousel.removeAttribute("tabindex");
+        controls.remove();
+        track.style.transform = "";
+    }
+
+    function render() {
+        const list = slides();
+        track.style.transform = `translateX(-${index * 100}%)`;
+        list.forEach((img, i) => img.setAttribute("aria-hidden", String(i !== index)));
+
+        const dots = controls.querySelector(".carousel-dots");
+        if (dots.children.length !== list.length) {
+            dots.innerHTML = "";
+            list.forEach((_, i) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "carousel-dot";
+                dot.setAttribute("aria-label", `Imagen ${i + 1}`);
+                dot.addEventListener("click", () => go(i));
+                dots.appendChild(dot);
+            });
+        }
+        [...dots.children].forEach((dot, i) => dot.classList.toggle("is-active", i === index));
+        controls.querySelector(".carousel-count").textContent = `${index + 1} / ${list.length}`;
+
+        // reinicia la barra de progreso
+        const bar = controls.querySelector(".carousel-progress span");
+        bar.classList.remove("is-running");
+        void bar.offsetWidth;
+        if (timer) bar.classList.add("is-running");
+    }
+
+    function go(next) {
+        const count = slides().length;
+        index = (next + count) % count;
+        if (timer) restart();
+        render();
+    }
+
+    function start() {
+        if (reduceMotion || timer || !built) return;
+        timer = setInterval(() => go(index + 1), SLIDE_TIME);
+        carousel.style.setProperty("--slide-time", SLIDE_TIME + "ms");
+        render();
+    }
+    function stop() {
+        clearInterval(timer);
+        timer = null;
+        if (controls) controls.querySelector(".carousel-progress span").classList.remove("is-running");
+    }
+    function restart() { clearInterval(timer); timer = setInterval(() => go(index + 1), SLIDE_TIME); }
+
+    // Pausa al pasar el mouse o al enfocar con teclado
+    carousel.addEventListener("mouseenter", stop);
+    carousel.addEventListener("mouseleave", start);
+    carousel.addEventListener("focusin", stop);
+    carousel.addEventListener("focusout", start);
+
+    // Flechas del teclado cuando el carrusel tiene el foco
+    carousel.addEventListener("keydown", (event) => {
+        if (!built) return;
+        if (event.key === "ArrowLeft") { event.stopPropagation(); go(index - 1); }
+        if (event.key === "ArrowRight") { event.stopPropagation(); go(index + 1); }
+    });
+
+    // Deslizar con el dedo en celular
+    let touchX = null;
+    carousel.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; stop(); }, { passive: true });
+    carousel.addEventListener("touchend", (e) => {
+        if (touchX === null || !built) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+        touchX = null;
+        start();
+    });
+
+    // Solo avanza cuando está a la vista
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+            entry.isIntersecting ? start() : stop();
+        }, { threshold: 0.4 }).observe(carousel);
+    }
+
+    refresh();
+}
+
 /* ================= SECRETO: CÓDIGO KONAMI ================= */
 
 const secretCode = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];

@@ -121,6 +121,27 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     font-size: 0.85rem;
 }
 
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.topbar-contact {
+    padding: 3px 14px;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    font: 500 0.85rem var(--font-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+.topbar-contact:hover {
+    background: var(--teal);
+    color: var(--ink-deep);
+}
+
 .language-switch {
     display: flex;
     border: 1px solid var(--line);
@@ -162,8 +183,6 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
-    border-left: 1px solid var(--line);
-    border-right: 1px solid var(--line);
 }
 
 .nav-links a {
@@ -179,9 +198,8 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    transition: color 0.2s, background 0.2s;
+    transition: color 0.2s;
 }
-.nav-links a + a { border-left: 1px solid var(--line); }
 .nav-links a::after {
     content: "";
     position: absolute;
@@ -194,7 +212,7 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     transition: transform 0.25s ease;
 }
 .nav-links a:hover,
-.nav-links a.is-active { color: var(--teal); background: var(--teal-soft); }
+.nav-links a.is-active { color: var(--teal); }
 .nav-links a:hover::after,
 .nav-links a.is-active::after { transform: scaleX(1); }
 
@@ -470,62 +488,6 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     color: #3b4642;
 }
 
-/* ================= PHILOSOPHY ================= */
-
-.philosophy {
-    position: relative;
-    max-width: none;
-    background: var(--noise), var(--ink-2);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-.philosophy > * {
-    max-width: var(--max);
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.principles {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-}
-.principle {
-    position: relative;
-    padding: 36px 30px;
-    background: var(--noise), var(--ink-deep);
-    transition: background 0.3s ease;
-}
-.principle::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 3px;
-    background: var(--teal);
-    transform: scaleX(0.15);
-    transform-origin: left;
-    transition: transform 0.35s ease;
-}
-.principle:hover::before { transform: scaleX(1); }
-.principle:hover { background: var(--noise), var(--ink); }
-
-.principle-icon {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    margin-bottom: 22px;
-    border: 1px solid var(--teal-line);
-    background: var(--teal-soft);
-    font-size: 1.45rem;
-}
-.principle h3 { font-size: 1.5rem; }
-.principle p { margin: 0; color: var(--text-muted); }
-
 /* ================= PROJECTS ================= */
 
 .projects-grid {
@@ -559,14 +521,115 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
     pointer-events: none;
 }
-.project-media img {
+.project-media { min-height: 300px; }
+
+.carousel-track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.carousel-track img {
+    flex: 0 0 100%;
     width: 100%;
     height: 100%;
-    min-height: 280px;
     object-fit: cover;
+    user-select: none;
     transition: transform 0.6s ease;
 }
-.project-card:hover .project-media img { transform: scale(1.05); }
+/* zoom suave al pasar el mouse (solo si hay una sola imagen) */
+.project-card:hover .project-media:not(.is-carousel) img { transform: scale(1.05); }
+
+/* ----- Controles del carrusel ----- */
+.carousel:focus-visible { outline-offset: -3px; }
+
+.carousel-ui {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+.carousel-ui > * { pointer-events: auto; }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0 0 4px;
+    border: 1px solid var(--teal-line);
+    background: rgba(7, 10, 9, 0.7);
+    color: var(--teal);
+    font: 400 2rem/1 var(--font-display);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: opacity 0.25s, background 0.2s, color 0.2s;
+}
+.carousel-btn--prev { left: 12px; }
+.carousel-btn--next { right: 12px; }
+.carousel:hover .carousel-btn,
+.carousel:focus-within .carousel-btn { opacity: 1; }
+.carousel-btn:hover { background: var(--teal); color: var(--ink-deep); }
+
+.carousel-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+}
+.carousel-dot {
+    width: 22px;
+    height: 4px;
+    padding: 0;
+    border: 0;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: background 0.25s, width 0.25s;
+}
+.carousel-dot.is-active { width: 36px; background: var(--teal); }
+
+.carousel-count {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 2px 10px;
+    background: rgba(7, 10, 9, 0.7);
+    color: var(--teal);
+    font: 500 0.8rem var(--font-display);
+    letter-spacing: 0.15em;
+}
+
+.carousel-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none !important;
+}
+.carousel-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+.carousel-progress span.is-running {
+    animation: carousel-progress var(--slide-time, 4500ms) linear forwards;
+}
+@keyframes carousel-progress { to { transform: scaleX(1); } }
+
+/* En pantallas táctiles las flechas siempre se ven */
+@media (hover: none) {
+    .carousel-btn { opacity: 1; width: 36px; height: 36px; }
+}
 
 .project-body {
     display: flex;
@@ -730,11 +793,10 @@ body.secret-mode .hero-watermark { opacity: 0.18; }
 /* ================= RESPONSIVE ================= */
 
 @media (max-width: 900px) {
-    .principles { grid-template-columns: 1fr; }
 
     .project-card { grid-template-columns: 1fr; }
     .project-card:nth-child(even) .project-media { order: 0; }
-    .project-media img { min-height: 0; aspect-ratio: 315 / 250; }
+    .project-media { min-height: 0; aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 760px) {
@@ -745,8 +807,8 @@ body.secret-mode .hero-watermark { opacity: 0.18; }
 
     .site-nav { grid-template-columns: 1fr 84px 1fr; }
     .nav-links a {
-        font-size: 0.82rem;
-        letter-spacing: 0.03em;
+        font-size: 1rem;
+        letter-spacing: 0.05em;
         padding: 0 4px;
         line-height: 1.1;
     }

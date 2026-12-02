@@ -27,9 +27,15 @@
         <a href="#top" class="brand">
             Mater <span class="brand-sub">/ Game Designer</span>
         </a>
-        <div class="language-switch" role="group" aria-label="Idioma / Language">
-            <button type="button" data-language="es" aria-pressed="true">ES</button>
-            <button type="button" data-language="en" aria-pressed="false">EN</button>
+        <div class="topbar-actions">
+            <a href="#contacto" class="topbar-contact">
+                <span lang="es">Contacto</span>
+                <span lang="en">Contact</span>
+            </a>
+            <div class="language-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" data-language="es" aria-pressed="true">ES</button>
+                <button type="button" data-language="en" aria-pressed="false">EN</button>
+            </div>
         </div>
     </div>
 
@@ -41,10 +47,6 @@
                     <span lang="es">Sobre mí</span>
                     <span lang="en">About</span>
                 </a>
-                <a href="#filosofia">
-                    <span lang="es">Cómo diseño</span>
-                    <span lang="en">How I design</span>
-                </a>
             </div>
 
             <a href="#top" class="site-logo" aria-label="Inicio / Home">
@@ -55,10 +57,6 @@
                 <a href="#proyectos">
                     <span lang="es">Proyectos</span>
                     <span lang="en">Projects</span>
-                </a>
-                <a href="#contacto">
-                    <span lang="es">Contacto</span>
-                    <span lang="en">Contact</span>
                 </a>
             </div>
         </nav>
@@ -151,55 +149,6 @@
             </figure>
         </section>
 
-        <!-- ================= PHILOSOPHY ================= -->
-        <section id="filosofia" class="section philosophy">
-            <div class="section-head reveal">
-                <p class="section-kicker">02 · <span lang="es">Cómo diseño</span><span lang="en">How I design</span></p>
-                <h2>
-                    <span lang="es">Lo que guía cada decisión</span>
-                    <span lang="en">What guides every decision</span>
-                </h2>
-            </div>
-
-            <div class="principles">
-                <article class="principle reveal">
-                    <span class="principle-icon" aria-hidden="true">🗝️</span>
-                    <h3>
-                        <span lang="es">La curiosidad se recompensa</span>
-                        <span lang="en">Curiosity gets rewarded</span>
-                    </h3>
-                    <p>
-                        <span lang="es">Si alguien se sale del camino, debería encontrar algo: un secreto, una historia, una vista que valga la pena.</span>
-                        <span lang="en">If someone wanders off the path, they should find something: a secret, a story, a view worth the detour.</span>
-                    </p>
-                </article>
-
-                <article class="principle reveal">
-                    <span class="principle-icon" aria-hidden="true">🧭</span>
-                    <h3>
-                        <span lang="es">El mundo cuenta la historia</span>
-                        <span lang="en">The world tells the story</span>
-                    </h3>
-                    <p>
-                        <span lang="es">Me gusta que los espacios hablen por sí solos. Cada objeto y cada rincón pueden dar una pista de lo que pasó ahí.</span>
-                        <span lang="en">I like spaces that speak for themselves. Every object and every corner can hint at what happened there.</span>
-                    </p>
-                </article>
-
-                <article class="principle reveal">
-                    <span class="principle-icon" aria-hidden="true">🔁</span>
-                    <h3>
-                        <span lang="es">Jugar, romper, repetir</span>
-                        <span lang="en">Play, break, repeat</span>
-                    </h3>
-                    <p>
-                        <span lang="es">Las ideas se prueban jugando. Hacer prototipos, escuchar a quien juega y ajustar hasta que se sienta bien.</span>
-                        <span lang="en">Ideas get tested by playing. Prototype, listen to the players, and tweak until it feels right.</span>
-                    </p>
-                </article>
-            </div>
-        </section>
-
         <!-- ================= PROJECTS ================= -->
         <!--
             Para cada proyecto, completa:
@@ -209,7 +158,7 @@
         -->
         <section id="proyectos" class="section projects">
             <div class="section-head reveal">
-                <p class="section-kicker">03 · <span lang="es">Proyectos</span><span lang="en">Projects</span></p>
+                <p class="section-kicker">02 · <span lang="es">Proyectos</span><span lang="en">Projects</span></p>
                 <h2>
                     <span lang="es">Mundos en los que he trabajado</span>
                     <span lang="en">Worlds I've worked on</span>
@@ -219,8 +168,12 @@
             <div class="projects-grid">
 
                 <article class="project-card reveal">
-                    <div class="project-media">
-                        <img src="Imagenes/NeruOnWinds.png" alt="Portada de Neru On Winds" loading="lazy">
+                    <div class="project-media carousel" aria-roledescription="carrusel" aria-label="Imágenes de Neru On Winds">
+                        <div class="carousel-track">
+                            <img src="Imagenes/NeruOnWinds.png" alt="Portada de Neru On Winds">                            <!-- Pantallazos: agrega una línea por imagen, por ejemplo:
+                            <img src="Imagenes/NeruOnWinds/1.png" alt="Pantallazo de Neru On Winds">
+                            -->
+                        </div>
                     </div>
                     <div class="project-body">
                         <p class="project-index">#01</p>
@@ -240,8 +193,13 @@
                 </article>
 
                 <article class="project-card reveal">
-                    <div class="project-media">
-                        <img src="Imagenes/Bugs Alight.png" alt="Portada de Bugs Alight" loading="lazy">
+                    <div class="project-media carousel" aria-roledescription="carrusel" aria-label="Imágenes de Bugs Alight">
+                        <div class="carousel-track">
+                            <img src="Imagenes/Bugs Alight.png" alt="Portada de Bugs Alight">
+                            <!-- Pantallazos: agrega una línea por imagen, por ejemplo:
+                            <img src="Imagenes/BugsAlight/1.png" alt="Pantallazo de Bugs Alight">
+                            -->
+                        </div>
                     </div>
                     <div class="project-body">
                         <p class="project-index">#02</p>
@@ -261,8 +219,13 @@
                 </article>
 
                 <article class="project-card reveal">
-                    <div class="project-media">
-                        <img src="Imagenes/Cleaner5000.png" alt="Portada de Cleaner 5000" loading="lazy">
+                    <div class="project-media carousel" aria-roledescription="carrusel" aria-label="Imágenes de Cleaner 5000">
+                        <div class="carousel-track">
+                            <img src="Imagenes/Cleaner5000.png" alt="Portada de Cleaner 5000">
+                            <!-- Pantallazos: agrega una línea por imagen, por ejemplo:
+                            <img src="Imagenes/Cleaner5000/1.png" alt="Pantallazo de Cleaner 5000">
+                            -->
+                        </div>
                     </div>
                     <div class="project-body">
                         <p class="project-index">#03</p>
@@ -286,7 +249,7 @@
 
         <!-- ================= CONTACT ================= -->
         <section id="contacto" class="section contact reveal">
-            <p class="section-kicker">04 · <span lang="es">Contacto</span><span lang="en">Contact</span></p>
+            <p class="section-kicker">03 · <span lang="es">Contacto</span><span lang="en">Contact</span></p>
             <h2>
                 <span lang="es">¿Construimos un mundo juntos?</span>
                 <span lang="en">Shall we build a world together?</span>
