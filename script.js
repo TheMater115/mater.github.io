@@ -190,6 +190,11 @@ function setupCarousel(carousel) {
     }
     function restart() { clearInterval(timer); timer = setInterval(() => go(index + 1), SLIDE_TIME); }
 
+    // Para que la lista "Mi aporte" pueda mover el carrusel
+    carousel.goTo = (i) => { if (built && i < slides().length) go(i); };
+    carousel.pause = stop;
+    carousel.resume = start;
+
     // Pausa al pasar el mouse o al enfocar con teclado
     carousel.addEventListener("mouseenter", stop);
     carousel.addEventListener("mouseleave", start);
@@ -223,6 +228,84 @@ function setupCarousel(carousel) {
 
     refresh();
 }
+
+/* ================= PESTAÑAS "MI APORTE / EL JUEGO" ================= */
+
+document.querySelectorAll(".project-card").forEach((card) => {
+    const tabs = [...card.querySelectorAll(".tab")];
+    const panels = [...card.querySelectorAll(".tab-panel")];
+    const tablist = card.querySelector(".tabs");
+    if (!tablist) return;
+
+    const indicator = document.createElement("span");
+    indicator.className = "tab-indicator";
+    tablist.appendChild(indicator);
+
+    function moveIndicator() {
+        const active = tabs.find((t) => t.getAttribute("aria-selected") === "true");
+        if (!active) return;
+        const textWidth = active.scrollWidth - parseFloat(getComputedStyle(active).paddingLeft) - parseFloat(getComputedStyle(active).paddingRight);
+        indicator.style.width = textWidth + "px";
+        indicator.style.transform = `translateX(${active.offsetLeft + parseFloat(getComputedStyle(active).paddingLeft)}px)`;
+    }
+
+    function select(tab) {
+        tabs.forEach((t) => {
+            const on = t === tab;
+            t.setAttribute("aria-selected", String(on));
+            t.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach((p) => {
+            const on = p.dataset.panel === tab.dataset.tab;
+            p.classList.toggle("is-active", on);
+            p.setAttribute("aria-hidden", String(!on));
+        });
+        moveIndicator();
+    }
+
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => select(tab));
+        tab.addEventListener("keydown", (e) => {
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            e.preventDefault();
+            e.stopPropagation();
+            const next = tabs[(tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+            select(next);
+            next.focus();
+        });
+    });
+
+    select(tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0]);
+    window.addEventListener("resize", moveIndicator);
+    // el ancho del texto cambia con el idioma y con la fuente cargada
+    languageButtons.forEach((b) => b.addEventListener("click", () => requestAnimationFrame(moveIndicator)));
+    if (document.fonts) document.fonts.ready.then(moveIndicator);
+
+    /* ----- Puntos conectados al carrusel ----- */
+    const carousel = card.querySelector(".carousel");
+    card.querySelectorAll(".contrib li[data-slide]").forEach((item) => {
+        const slide = Number(item.dataset.slide);
+        item.tabIndex = 0;
+
+        const show = () => {
+            if (!carousel || !carousel.goTo) return;
+            carousel.goTo(slide);
+            carousel.pause();
+            card.querySelectorAll(".contrib li.is-linked").forEach((li) => li.classList.remove("is-linked"));
+            item.classList.add("is-linked");
+        };
+        const hide = () => {
+            item.classList.remove("is-linked");
+            if (carousel && carousel.resume) carousel.resume();
+        };
+
+        item.addEventListener("mouseenter", show);
+        item.addEventListener("mouseleave", hide);
+        item.addEventListener("focus", show);
+        item.addEventListener("blur", hide);
+        item.addEventListener("click", show); // en celular, tocar el punto
+    });
+});
 
 /* ================= SECRETO: CÓDIGO KONAMI ================= */
 
