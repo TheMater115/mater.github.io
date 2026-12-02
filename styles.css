@@ -868,7 +868,6 @@ html[lang="en"] .contrib li[data-slide]::after { content: "View image"; }
 }
 .site-footer p { margin: 0; }
 .footer-hint {
-    margin-top: 10px !important;
     font-family: var(--font-display);
     letter-spacing: 0.3em;
     font-size: 0.72rem;
@@ -942,7 +941,8 @@ body.secret-mode .hero-watermark { opacity: 0.18; }
 
 @media (max-width: 900px) {
 
-    .project-card { grid-template-columns: 1fr; }
+    .project-card,
+    .project-card:nth-child(even) { grid-template-columns: 1fr; }
     .project-card:nth-child(even) .project-side { order: 0; }
     /* en celular: carrusel arriba, texto, y al final "lo que más me enorgullece" + etiquetas */
     .project-side { display: contents; }
@@ -977,3 +977,6 @@ body.secret-mode .hero-watermark { opacity: 0.18; }
 
     .hero-watermark { width: 80vw; right: -20%; opacity: 0.06; }
 }
+
+/* el correo se muestra tal cual, sin mayúsculas */
+.btn--email { text-transform: none; letter-spacing: 0.04em; }
