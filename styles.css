@@ -466,12 +466,11 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: transform 0.2s, background 0.2s, color 0.2s;
+    transition: background 0.2s, color 0.2s;
 }
-.chips--games button:hover,
 .chips--games button:focus-visible {
-    transform: translateY(-2px) rotate(-2deg);
-    outline: none;
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
 }
 .chips--games button[aria-pressed="true"] {
     background: var(--teal);
