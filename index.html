@@ -124,12 +124,31 @@
                         <span lang="es">Los juegos que me formaron</span>
                         <span lang="en">The games that shaped me</span>
                     </p>
-                    <ul class="chips">
-                        <li>World of Warcraft</li>
-                        <li>Destiny</li>
-                        <li>Duke Nukem</li>
-                        <li>DOOM</li>
+                    <ul class="chips chips--games">
+                        <li><button type="button" data-game="wow" aria-pressed="true">World of Warcraft</button></li>
+                        <li><button type="button" data-game="destiny" aria-pressed="false">Destiny</button></li>
+                        <li><button type="button" data-game="duke" aria-pressed="false">Duke Nukem</button></li>
+                        <li><button type="button" data-game="doom" aria-pressed="false">DOOM</button></li>
                     </ul>
+                    <!-- Lo que cada juego le enseñó a Mater, con sus propias palabras. -->
+                    <div class="lessons" aria-live="polite">
+                        <p class="lesson is-active" data-lesson="wow">
+                            <span lang="es">Aprendí que un mundo no debe ser estático, porque el cambio es parte del propio mundo, permitiendo a los jugadores crear sus propias aventuras.</span>
+                            <span lang="en">I learned that a world shouldn't be static, because change is part of the world itself, letting players create their own adventures.</span>
+                        </p>
+                        <p class="lesson" data-lesson="destiny">
+                            <span lang="es">Me enseñó el poder de un buen gunplay fluido, que da gusto seguir jugando un poco más.</span>
+                            <span lang="en">It taught me the power of smooth, fluid gunplay that makes you want to keep playing just a little longer.</span>
+                        </p>
+                        <p class="lesson" data-lesson="duke">
+                            <span lang="es">Entendí que no solo las mecánicas importan, sino también el carácter del personaje.</span>
+                            <span lang="en">I learned that it's not just the mechanics that matter, but also the character's personality.</span>
+                        </p>
+                        <p class="lesson" data-lesson="doom">
+                            <span lang="es">No se trata de crear una nueva rueda, sino de mejorar la ya existente.</span>
+                            <span lang="en">It's not about reinventing the wheel, but about improving the one that already exists.</span>
+                        </p>
+                    </div>
                 </div>
             </div>
 

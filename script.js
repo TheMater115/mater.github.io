@@ -288,6 +288,22 @@ document.querySelectorAll(".project-card").forEach((card) => {
     });
 });
 
+/* ================= JUEGOS QUE ME FORMARON ================= */
+
+const gameButtons = document.querySelectorAll(".chips--games button");
+const lessons = document.querySelectorAll(".lesson");
+
+function showLesson(button) {
+    gameButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    lessons.forEach((l) => l.classList.toggle("is-active", l.dataset.lesson === button.dataset.game));
+}
+
+gameButtons.forEach((button) => {
+    button.addEventListener("mouseenter", () => showLesson(button));
+    button.addEventListener("focus", () => showLesson(button));
+    button.addEventListener("click", () => showLesson(button));
+});
+
 /* ================= SECRETO: CÓDIGO KONAMI ================= */
 
 const secretCode = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];

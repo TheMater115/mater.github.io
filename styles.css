@@ -447,6 +447,60 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     color: var(--ink-deep);
 }
 
+/* Juegos que me formaron: chips interactivos */
+.chips--games li {
+    padding: 0;
+    border: 0;
+    background: none;
+}
+.chips--games li:hover {
+    transform: none;
+    background: none;
+}
+.chips--games button {
+    padding: 5px 14px;
+    border: 1px solid var(--teal-line);
+    background: var(--teal-soft);
+    color: var(--text);
+    font: 500 0.95rem var(--font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.chips--games button:hover,
+.chips--games button:focus-visible {
+    transform: translateY(-2px) rotate(-2deg);
+    outline: none;
+}
+.chips--games button[aria-pressed="true"] {
+    background: var(--teal);
+    color: var(--ink-deep);
+}
+
+.lessons {
+    display: grid;
+    margin-top: 16px;
+}
+.lesson {
+    grid-area: 1 / 1;
+    margin: 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--teal);
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+}
+.lesson.is-active {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
 .about-photo { margin: 0; }
 .polaroid {
     position: relative;
