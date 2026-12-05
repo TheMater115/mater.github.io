@@ -825,7 +825,38 @@ html[lang="en"] .contrib li[data-slide]::after { content: "View image"; }
     height: 1px;
     background: var(--teal-line);
 }
-.contact h2 { max-width: 18ch; margin-left: auto; margin-right: auto; }
+/* Cita épica: protagonista del cierre */
+.contact-quote {
+    max-width: 900px;
+    margin: 8px auto 44px;
+}
+.contact-quote p {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5.5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--teal);
+    text-shadow: 0 0 30px rgba(53, 209, 170, 0.35);
+}
+.contact-quote cite {
+    display: block;
+    font: normal 500 0.9rem var(--font-display);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* Invitación: más pequeña, de apoyo a la cita */
+.contact-title {
+    max-width: 30ch;
+    margin: 0 auto 14px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+    color: var(--text);
+}
 .contact-text {
     max-width: 56ch;
     margin: 0 auto 34px;
